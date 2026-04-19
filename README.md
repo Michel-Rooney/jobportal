@@ -1,10 +1,10 @@
 # Job Portal
 
-A Spring Boot backend application for a job portal platform. Built with Spring Boot 4.0.5 and Java 25.
+A Spring Boot backend application for a job portal platform.
 
 ## Overview
 
-This project provides a RESTful API backend for a job portal application, enabling job posting, candidate management, and application tracking capabilities.
+Job Portal provides RESTful APIs for managing job postings, candidates, and application tracking. Built with Spring Boot 4.0.5 and Java 25.
 
 ## Tech Stack
 
@@ -12,6 +12,13 @@ This project provides a RESTful API backend for a job portal application, enabli
 - **Language**: Java 25
 - **Database**: H2 (in-memory)
 - **Build Tool**: Maven
+
+## Features
+
+- RESTful API architecture
+- API versioning via MIME type
+- In-memory H2 database
+- Spring Boot DevTools for development
 
 ## Getting Started
 
@@ -34,13 +41,37 @@ This project provides a RESTful API backend for a job portal application, enabli
 
 The application starts on `http://localhost:8080`.
 
+## API Versioning
+
+The API uses MIME type versioning. Include the version in the `Accept` header:
+
+```
+Accept: application/json;v=1.0
+```
+
+### Supported Versions
+
+- `1.0` (default)
+- `2.0`
+- `3.0`
+
+## Endpoints
+
+### Companies
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/companies` | List all companies |
+
 ## Project Structure
 
 ```
 src/
 ├── main/
 │   ├── java/com/rooney/jobportal/
-│   │   └── JobportalApplication.java
+│   │   ├── JobportalApplication.java
+│   │   ├── config/web/WebConfig.java
+│   │   └── company/controller/CompanyController.java
 │   └── resources/
 │       └── application.properties
 └── test/
@@ -50,8 +81,16 @@ src/
 
 ## Configuration
 
-Application properties are defined in `src/main/resources/application.properties`.
+Application configuration is in `src/main/resources/application.properties`:
+
+```properties
+spring.application.name=jobportal
+```
+
+## Testing with Bruno
+
+Import the Bruno collection from `docs/jobportal/` to test the API endpoints.
 
 ## API Documentation
 
-Coming soon.
+Detailed API documentation is available in `docs/jobportal/`.
