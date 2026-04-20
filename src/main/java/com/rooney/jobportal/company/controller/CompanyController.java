@@ -11,6 +11,6 @@ public class CompanyController {
 
     @GetMapping(version = "1.0")
     public ResponseEntity<String> getAllCompanies() {
-        return ResponseEntity.ok().body("All companies");
+        return ResponseEntity.ok().body("Updated All companies");
     }
 }
